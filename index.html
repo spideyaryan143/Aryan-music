@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARYAN | System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html {
+            width: 100%; height: 100%; overflow: hidden;
+            background-color: #014273;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+        canvas { display: block; position: absolute; top: 0; left: 0; z-index: 1; }
+        .overlay {
+            position: fixed; inset: 0; display: flex;
+            align-items: center; justify-content: center;
+            z-index: 10;
+            background: radial-gradient(circle, rgba(1, 66, 115, 0.2) 0%, rgba(0, 10, 20, 0.8) 100%);
+        }
+        .system-card {
+            background: rgba(0, 28, 50, 0.9);
+            backdrop-filter: blur(15px);
+            width: 90%; max-width: 550px;
+            padding: 40px; border-radius: 25px;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            box-shadow: 0 0 50px rgba(0, 100, 200, 0.3);
+            color: #ffffff; text-align: left;
+        }
+        .status-header {
+            display: flex; align-items: center;
+            font-size: 12px; letter-spacing: 3px;
+            color: #38bdf8; margin-bottom: 20px;
+        }
+        .status-dot {
+            width: 8px; height: 8px; background-color: #00d2ff;
+            border-radius: 50%; margin-right: 10px;
+            box-shadow: 0 0 10px #00d2ff;
+        }
+        h1 { font-size: 40px; margin-bottom: 10px; }
+        .blue-text { color: #00d2ff; }
+        .personal-bio { font-size: 15px; color: #e2e8f0; margin-bottom: 30px; line-height: 1.5; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .info-item .label { font-size: 10px; color: #38bdf8; letter-spacing: 1px; display: block; }
+        .info-item .value { font-size: 16px; font-weight: bold; }
+        .music-btn {
+            grid-column: span 2; margin-top: 25px; padding: 15px;
+            border: 1px solid rgba(0, 210, 255, 0.4);
+            border-radius: 12px; text-align: center; cursor: pointer;
+            background: rgba(0, 210, 255, 0.05); transition: 0.3s;
+        }
+        .music-btn:hover { background: rgba(0, 210, 255, 0.2); }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+    </audio>
+
+    <canvas id="matrixCanvas"></canvas>
+
+    <div class="overlay">
+        <div class="system-card">
+            <div class="status-header">
+                <div class="status-dot"></div> SYSTEM ONLINE
+            </div>
+            <h1>Hey, <span class="blue-text">Aryan</span> here</h1>
+            <p class="personal-bio">A 16-year-old user from Rajasthan. Skills: Drawing (Rank A), Manga Lore (Rank SSS).</p>
+            <div class="info-grid">
+                <div class="info-item"><span class="label">NAME</span><span class="value">Aryan</span></div>
+                <div class="info-item"><span class="label">AGE</span><span class="value">16</span></div>
+                <div class="info-item"><span class="label">RANK</span><span class="value">SSS</span></div>
+                <div class="info-item"><span class="label">STATUS</span><span class="value">Active</span></div>
+                <div class="music-btn" onclick="toggleMusic()">
+                    <span id="musicStatus" class="value" style="color: #00d2ff;">[ INITIALIZE AUDIO SYSTEM ]</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+        const audio = document.getElementById('bgMusic');
+        const statusText = document.getElementById('musicStatus');
+
+        // Matrix Background
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const chars = "010101";
+        const fontSize = 15;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function draw() {
+            ctx.fillStyle = "rgba(1, 66, 115, 0.1)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#0369a1";
+            ctx.font = fontSize + "px monospace";
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(draw, 33);
+
+        // Corrected Audio Function
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                statusText.innerText = "[ SYSTEM AUDIO: ONLINE ]";
+                statusText.style.color = "#ffffff";
+            } else {
+                audio.pause();
+                statusText.innerText = "[ SYSTEM AUDIO: PAUSED ]";
+                statusText.style.color = "#00d2ff";
+            }
+        }
+    </script>
+</body>
+</html>
